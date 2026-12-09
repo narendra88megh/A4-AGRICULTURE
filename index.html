@@ -2636,10 +2636,6 @@ if (window.userPurchasedCourses && (window.userPurchasedCourses.indexOf(cId) !==
       window.updatePurchasedCourseUI();
     });
 
-    // Global state
-    window.userPurchasedCourses = JSON.parse(localStorage.getItem('a4_unlocked_courses') || '[]');
-    window.currentActiveCourseId = null;
-
     // Open course portal (Works immediately on click!)
     window.openCoursePortal = function(courseId) {
       window.currentActiveCourseId = courseId;
