@@ -2555,15 +2555,17 @@
         ]
       }
     };
-
+window.userPurchasedCourses = JSON.parse(localStorage.getItem('a4_unlocked_courses') || '[]');
+window.currentActiveCourseId = null;
+    
     // Update all Course Card Buttons across the page based on purchased status
     window.updatePurchasedCourseUI = function() {
       var buttons = document.querySelectorAll('button[onclick*="openCoursePortal"]');
       buttons.forEach(function(btn) {
         var match = btn.getAttribute('onclick').match(/openCoursePortal\(['"]([^'"]+)['"]\)/);
-        if (match && match[1]) {
-          var cId = match[1];
-          if (window.userPurchasedCourses && window.userPurchasedCourses.indexOf(cId) !== -1) {
+        var cId = match[1];
+var baseId = cId.replace('_en', '');
+if (window.userPurchasedCourses && (window.userPurchasedCourses.indexOf(cId) !== -1 || window.userPurchasedCourses.indexOf(baseId) !== -1)) {
             btn.innerHTML = "▶ Watch Now (Unlocked)";
             btn.style.background = "#2e7d32";
             btn.style.color = "#ffffff";
