@@ -2597,7 +2597,9 @@
       document.getElementById("modalCourseTitle").innerText = course.title;
       document.getElementById("modalPriceTag").innerText = "₹" + course.price;
 
-      var isPurchased = window.userPurchasedCourses.indexOf(courseId) !== -1;
+      var purchasedList = window.userPurchasedCourses || JSON.parse(localStorage.getItem('a4_unlocked_courses') || '[]');
+    var baseId = courseId.replace('_en', '');
+    var isPurchased = purchasedList.indexOf(courseId) !== -1 || purchasedList.indexOf(baseId) !== -1;
       var videoBox = document.getElementById("videoPlayerBox");
       var lockBox = document.getElementById("lockNoticeBox");
       var listDiv = document.getElementById("chaptersList");
